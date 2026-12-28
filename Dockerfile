@@ -48,7 +48,7 @@ RUN pnpm run next-ws && \
     mkdir -p /config
 
 # Production stage with minimal footprint
-FROM dhi.io/node:26 AS runner
+FROM node:26-slim AS runner
 
 WORKDIR /app
 
@@ -82,6 +82,8 @@ ENV BASE_PATH=""
 ENV SETTINGS_FILE=/config/settings.yml
 ENV AUTH_FILE_PATH=/config/auth.yaml
 ENV DEBUG=false
+
+USER node
 
 EXPOSE $WEB_PORT
 

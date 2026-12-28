@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - roby
     paths-ignore:
       - 'README.md'
       - 'helm/**'
